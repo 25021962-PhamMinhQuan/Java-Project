@@ -1,0 +1,30 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class AuctionManager {
+
+    // cnay là thuật toán singleton
+    //tác dụng là để lưu tất cả cái auction cho 1 auctionManager quản lí thôi tránh trg hợp có 2 auction manager khác nhau
+    private static AuctionManager instance;
+    private List<Auction> auctions;
+
+    private AuctionManager() {
+        auctions = new ArrayList<>();
+    }
+
+    // tạo ra một cái static auctionManager duy nhất dùng chung cho tất cả phiên đấu giá
+    public static AuctionManager getInstance() {
+        if (instance == null) {
+            instance = new AuctionManager();
+        }
+        return instance;
+    }
+
+    public void addAuction(Auction auction) {
+        auctions.add(auction);
+    }
+
+    public List<Auction> getAuctions() {
+        return auctions;
+    }
+}

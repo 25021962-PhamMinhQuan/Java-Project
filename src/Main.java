@@ -1,0 +1,41 @@
+import java.time.LocalDateTime;
+
+public class Main {
+    public static void main(String[] args) {
+
+        AuthController auth = new AuthController();
+
+        // register
+        auth.register(new Bidder("1", "userA", "123"));
+        auth.register(new Bidder("2", "userB", "123"));
+
+        // login
+        User a = auth.login("userA", "123");
+        User b = auth.login("userB", "123");
+
+        System.out.println("Login success: " + a.getUsername());
+
+        // đấu giá
+        Item item = ItemFactory.createItem(
+                "ELECTRONICS",
+                "i1",
+                "Laptop",
+                "Gaming",
+                1000,
+                LocalDateTime.now(),
+                LocalDateTime.now().plusMinutes(2)
+        );
+
+        Auction auction = new Auction(item);
+        auction.start();
+
+        auction.addObserver(new BidderClient("Client1"));
+
+        auction.addAutoBid(new AutoBid((Bidder) b, 2000, 100));
+
+        auction.placeBid((Bidder) a, 1100);
+
+        System.out.println("Current price: " + auction.getCurrentPrice());
+        System.out.println(auction.getBids());
+    }
+}
